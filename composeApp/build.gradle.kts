@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.composeHotReload)
+    id("com.google.gms.google-services")
 }
 
 kotlin {
@@ -44,6 +45,8 @@ kotlin {
         androidMain.dependencies {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
+            implementation("com.google.firebase:firebase-analytics")
+
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -54,13 +57,17 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(project.dependencies.platform("com.google.firebase:firebase-bom:34.6.0"))
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
+
         }
     }
 }
@@ -93,7 +100,9 @@ android {
 }
 
 dependencies {
+    implementation(libs.firebase.auth)
     debugImplementation(compose.uiTooling)
+    implementation("com.google.firebase:firebase-analytics")
 }
 
 compose.desktop {
